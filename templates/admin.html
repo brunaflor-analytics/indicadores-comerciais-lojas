@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block titulo %}Admin{% endblock %}
+{% block conteudo %}<h1>Painel administrativo</h1>
+<h2>Saúde das cargas</h2>
+<table><tr><th>Fonte</th><th>Última carga ok</th><th class="num">Cargas ok</th><th class="num">Linhas</th></tr>
+{% for f in fontes %}<tr><td>{{ f.fonte }}</td><td>{{ f.ultima_em }}</td>
+<td class="num">{{ f.total_ok|inteiro }}</td><td class="num">{{ f.total_linhas|inteiro }}</td></tr>{% endfor %}</table>
+<h2>Últimos registros</h2>
+<table><tr><th>Quando</th><th>Fonte</th><th>Período</th><th>Status</th><th>Arquivo</th><th>Mensagem</th></tr>
+{% for l in logs %}<tr><td>{{ l.em }}</td><td>{{ l.fonte }}</td><td>{{ l.periodo or '—' }}</td>
+<td>{{ l.status }}</td><td>{{ l.arquivo }}</td><td>{{ l.msg or '' }}</td></tr>{% endfor %}</table>
+<h2>Usuários</h2>
+<table><tr><th>Login</th><th>Nome</th><th>Perfil</th><th>Escopo</th><th>Troca pendente</th><th>Ações</th></tr>
+{% for u in usuarios %}<tr><td>{{ u.username }}</td><td>{{ u.nome }}</td><td>{{ u.perfil }}</td>
+<td>{{ u.escopo }}</td><td>{{ 'sim' if u.trocar_senha else 'não' }}</td>
+<td><form method="post" action="{{ url_for('admin_usuarios') }}" class="inline">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="user_id" value="{{ u.id }}">
+<input type="hidden" name="acao" value="excluir"><button type="submit">Excluir</button></form></td></tr>{% endfor %}</table>
+<h3>Criar usuário</h3>
+<form method="post" action="{{ url_for('admin_usuarios') }}" class="formulario">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="acao" value="criar">
+<label>Login <input name="username" required></label>
+<label>Nome <input name="nome"></label>
+<label>Perfil <select name="perfil"><option>admin</option><option>diretoria</option>
+<option>regional</option><option>loja</option></select></label>
+<label>Escopo <input name="escopo" value="ALL" required></label>
+<label>Senha inicial <input name="senha" type="password" required></label>
+<button type="submit">Criar</button></form>
+<p class="mut">Escopos: ALL (admin/diretoria), REG:&lt;regiao&gt; (regional), LOJA:&lt;codigo&gt; (loja).</p>
+{% endblock %}

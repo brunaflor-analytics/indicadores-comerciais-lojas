@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block titulo %}Projeção{% endblock %}
+{% block conteudo %}<h1>Projeção simples</h1>
+<p class="mut">Média dos últimos 3 períodos carregados por indicador, convertida em pontos pelas faixas atuais. É uma referência de ritmo, não uma previsão estatística.</p>
+<table><tr><th>Indicador</th><th class="num">Média recente</th><th class="num">Pontos nessa média</th></tr>
+{% for l in linhas %}<tr><td>{{ info_indicador(l.cod).nome }}</td><td class="num">{{ l.media|pct }}</td>
+<td class="num">{{ l.pontos|inteiro }}</td></tr>{% endfor %}</table>{% endblock %}

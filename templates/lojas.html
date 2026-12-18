@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block titulo %}Ranking de lojas{% endblock %}
+{% block conteudo %}<h1>Ranking de lojas</h1><form method="get" class="inline"><label>Período
+<select name="periodo" onchange="this.form.submit()">
+{% for p in periodos %}<option value="{{ p }}" {{ 'selected' if p == periodo }}>{{ periodo_label(p) }}</option>{% endfor %}
+</select></label></form>
+<table><tr><th>Loja</th><th>Região</th><th class="num">Pontos</th><th class="num">% pontos</th><th>Medalha</th>
+{% for cod in ORDEM_INDICADORES %}<th class="num">{{ info_indicador(cod).curto }}</th>{% endfor %}</tr>
+{% for r in ranking %}<tr><td><a href="{{ url_for('loja', codigo=r.loja.codigo) }}">{{ r.loja.nome }}</a></td>
+<td>{{ r.loja.regiao }}</td><td class="num">{{ r.placar.pontos|inteiro }} / {{ r.placar.maximo|inteiro }}</td>
+<td class="num">{{ r.placar.pct|pct(0) }}</td><td>{{ r.placar.medalha or '—' }}</td>
+{% for cod in ORDEM_INDICADORES %}<td class="num">{{ r.valores.get(cod)|pct }}</td>{% endfor %}</tr>{% endfor %}
+</table>{% endblock %}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}Indicadores Comerciais{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='comercial.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="marca" href="{{ url_for('mes') }}">Indicadores <em>Comerciais</em></a>
+  <nav>
+    {% if session.get('perfil') != 'loja' %}
+    <a href="{{ url_for('mes') }}">Mês</a>
+    <a href="{{ url_for('dia') }}">Dia</a>
+    <a href="{{ url_for('lojas') }}">Ranking de lojas</a>
+    <a href="{{ url_for('historico') }}">Histórico</a>
+    <a href="{{ url_for('projecao') }}">Projeção</a>
+    {% if eh_admin %}<a href="{{ url_for('admin') }}">Admin</a>{% endif %}
+    {% endif %}
+    <a href="{{ url_for('trocar_senha') }}">Trocar senha</a>
+    <form method="post" action="{{ url_for('logout') }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="link">Sair</button>
+    </form>
+  </nav>
+  <div class="meta">Dados até {{ dados_ate or '—' }} · {{ session.get('nome','') }}</div>
+</header>
+<main>
+{% with mensagens = get_flashed_messages(with_categories=true) %}
+  {% for categoria, texto in mensagens %}<div class="alerta {{ categoria }}">{{ texto }}</div>{% endfor %}
+{% endwith %}
+{% block conteudo %}{% endblock %}
+</main>
+<footer>Versão de demonstração com dados sintéticos.</footer>
+</body></html>

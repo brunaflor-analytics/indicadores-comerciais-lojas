@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block titulo %}Resumo do mês{% endblock %}
+{% block conteudo %}<h1>Resumo do mês</h1><form method="get" class="inline"><label>Período
+<select name="periodo" onchange="this.form.submit()">
+{% for p in periodos %}<option value="{{ p }}" {{ 'selected' if p == periodo }}>{{ periodo_label(p) }}</option>{% endfor %}
+</select></label></form>
+<p>Receita do período: <strong>{{ receita|brl(0) }}</strong> · Meta: <strong>{{ meta|brl(0) }}</strong></p>
+<section class="placar"><strong>{{ placar.pontos|inteiro }}</strong> de {{ placar.maximo|inteiro }} pontos
+{% if placar.medalha %} · Medalha {{ placar.medalha }}{% endif %}
+{% if placar.pct is not none %} · {{ placar.pct|pct(0) }} dos pontos possíveis{% endif %}</section>
+<section class="grade">
+{% for t in tiles %}<article class="tile {{ '' if t.valido else 'invalido' }}">
+<h3>{{ info_indicador(t.cod).curto }}</h3>
+<div class="valor">{{ t.valor|pct }}</div>
+<div class="mut">{% if not t.valido %}não se aplica a esta loja{% elif t.pontos is not none %}{{ t.pontos|inteiro }} de {{ t.maximo|inteiro }} pts{% else %}sem dado{% endif %}</div>
+</article>{% endfor %}</section>{% endblock %}

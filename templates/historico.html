@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block titulo %}Histórico{% endblock %}
+{% block conteudo %}<h1>Histórico — {{ info_indicador(cod).nome }}</h1>
+<form method="get" class="inline"><label>Indicador
+<select name="indicador" onchange="this.form.submit()">
+{% for c in ORDEM_INDICADORES %}<option value="{{ c }}" {{ 'selected' if c == cod }}>{{ info_indicador(c).curto }}</option>{% endfor %}
+</select></label></form>
+<table><tr><th>Período</th><th class="num">Valor</th><th class="num">Variação</th></tr>
+{% for l in linhas %}<tr><td>{{ periodo_label(l.periodo) }}</td><td class="num">{{ l.valor|pct }}</td>
+<td class="num">{{ l.delta.txt if l.delta else '—' }}</td></tr>{% endfor %}</table>{% endblock %}

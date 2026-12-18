@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar — Indicadores Comerciais</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='comercial.css') }}"></head>
+<body class="login">
+<main class="cartao-login">
+<h1>Indicadores Comerciais</h1>
+{% with mensagens = get_flashed_messages(with_categories=true) %}
+  {% for categoria, texto in mensagens %}<div class="alerta {{ categoria }}">{{ texto }}</div>{% endfor %}
+{% endwith %}
+{% if bloqueado %}<div class="alerta danger">Muitas tentativas. Aguarde alguns minutos.</div>{% endif %}
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Usuário <input name="username" autocomplete="username" required></label>
+  <label>Senha <input name="password" type="password" autocomplete="current-password" required></label>
+  <button type="submit">Entrar</button>
+</form>
+<p class="mut">Demonstração local com dados 100% sintéticos.</p>
+</main></body></html>

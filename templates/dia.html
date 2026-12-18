@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block titulo %}Resumo do dia{% endblock %}
+{% block conteudo %}<h1>Receita diária (últimos dias carregados)</h1>
+<table><tr><th>Dia</th><th class="num">Receita</th></tr>
+{% for d in dias %}<tr><td>{{ d.dia }}</td><td class="num">{{ d.receita|brl(0) }}</td></tr>{% endfor %}
+</table>{% endblock %}
