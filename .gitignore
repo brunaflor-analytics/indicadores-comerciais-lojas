@@ -1,0 +1,29 @@
+# Segredos e configuração real
+.env
+config.json
+*.local.json
+
+# Bancos (reais ou de demonstração) e dados
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+dados/
+dados_reais/
+simulacao/dados_sinteticos/
+simulacao/demo_*.db
+*.xlsx
+*.xls
+*.csv
+!config.example.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Logs e sistema
+*.log
+.DS_Store

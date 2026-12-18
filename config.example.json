@@ -1,0 +1,6 @@
+{
+  "_comentario": "Exemplo fictício. Caminhos, regiões e faixas reais ficam fora do repositório.",
+  "regioes_ficticias": ["NORTE", "SUL"],
+  "feriados_exemplo": ["2026-01-01", "2026-12-25"],
+  "cobertura_minima_carga": 0.8
+}
