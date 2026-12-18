@@ -1,0 +1,173 @@
+{
+  "aviso": "Demonstração com dados 100% sintéticos; nenhum dado real.",
+  "banco_ficticio": {
+    "lojas_ficticias": 8,
+    "periodos": 14,
+    "linhas_metricas": 1512,
+    "dias_receita": 3392
+  },
+  "cargas": {
+    "id_cliente": {
+      "status": "ok",
+      "linhas": 224,
+      "periodos": [
+        "2025_01",
+        "2025_02",
+        "2025_03",
+        "2025_04",
+        "2025_05",
+        "2025_06",
+        "2025_07",
+        "2025_08",
+        "2025_09",
+        "2025_10",
+        "2025_11",
+        "2025_12",
+        "2026_01",
+        "2026_02"
+      ]
+    },
+    "id_cliente (recarga)": {
+      "status": "pulado",
+      "linhas": 0
+    },
+    "nps": {
+      "status": "ok",
+      "linhas": 224,
+      "periodos": [
+        "2025_01",
+        "2025_02",
+        "2025_03",
+        "2025_04",
+        "2025_05",
+        "2025_06",
+        "2025_07",
+        "2025_08",
+        "2025_09",
+        "2025_10",
+        "2025_11",
+        "2025_12",
+        "2026_01",
+        "2026_02"
+      ]
+    },
+    "nps (recarga)": {
+      "status": "pulado",
+      "linhas": 0
+    },
+    "receita": {
+      "status": "ok",
+      "linhas": 448,
+      "periodos": [
+        "2025_01",
+        "2025_02",
+        "2025_03",
+        "2025_04",
+        "2025_05",
+        "2025_06",
+        "2025_07",
+        "2025_08",
+        "2025_09",
+        "2025_10",
+        "2025_11",
+        "2025_12",
+        "2026_01",
+        "2026_02"
+      ]
+    },
+    "receita (recarga)": {
+      "status": "pulado",
+      "linhas": 0
+    },
+    "resgate": {
+      "status": "ok",
+      "linhas": 224,
+      "periodos": [
+        "2025_01",
+        "2025_02",
+        "2025_03",
+        "2025_04",
+        "2025_05",
+        "2025_06",
+        "2025_07",
+        "2025_08",
+        "2025_09",
+        "2025_10",
+        "2025_11",
+        "2025_12",
+        "2026_01",
+        "2026_02"
+      ]
+    },
+    "resgate (recarga)": {
+      "status": "pulado",
+      "linhas": 0
+    },
+    "servicos": {
+      "status": "ok",
+      "linhas": 168,
+      "periodos": [
+        "2025_01",
+        "2025_02",
+        "2025_03",
+        "2025_04",
+        "2025_05",
+        "2025_06",
+        "2025_07",
+        "2025_08",
+        "2025_09",
+        "2025_10",
+        "2025_11",
+        "2025_12",
+        "2026_01",
+        "2026_02"
+      ]
+    },
+    "servicos (recarga)": {
+      "status": "pulado",
+      "linhas": 0
+    },
+    "share": {
+      "status": "ok",
+      "linhas": 224,
+      "periodos": [
+        "2025_01",
+        "2025_02",
+        "2025_03",
+        "2025_04",
+        "2025_05",
+        "2025_06",
+        "2025_07",
+        "2025_08",
+        "2025_09",
+        "2025_10",
+        "2025_11",
+        "2025_12",
+        "2026_01",
+        "2026_02"
+      ]
+    },
+    "share (recarga)": {
+      "status": "pulado",
+      "linhas": 0
+    }
+  },
+  "checagens_app": {
+    "sem_login_redireciona": true,
+    "login_admin": true,
+    "admin GET /mes": true,
+    "admin GET /dia": true,
+    "admin GET /lojas": true,
+    "admin GET /loja/1001": true,
+    "admin GET /historico": true,
+    "admin GET /projecao": true,
+    "admin GET /admin": true,
+    "loja_ve_a_propria": true,
+    "loja_nao_ve_outra": true,
+    "loja_sem_admin": true,
+    "regional_ve_sua_regiao": true,
+    "regional_nao_ve_outra_regiao": true,
+    "senha_errada_recusada": true
+  },
+  "todas_checagens_ok": true
+}
