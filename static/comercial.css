@@ -1,0 +1,21 @@
+:root{--fundo:#f6f7f5;--cartao:#fff;--texto:#1d2521;--mut:#66736c;--verde:#0b6b4f;--borda:#dde3df;--vermelho:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fundo);color:var(--texto)}
+.topbar{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;background:#10231c;color:#fff;padding:.7rem 1.2rem}
+.marca{color:#fff;text-decoration:none;font-weight:700}.marca em{color:#7fd1ae;font-style:normal}
+.topbar nav{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center}.topbar nav a{color:#dfeee7;text-decoration:none}
+.topbar .meta{margin-left:auto;color:#b9cec4;font-size:.85rem}
+main{max-width:1180px;margin:0 auto;padding:1.2rem}footer{text-align:center;color:var(--mut);padding:1.5rem;font-size:.85rem}
+table{width:100%;border-collapse:collapse;background:var(--cartao);margin:1rem 0}
+th,td{padding:.55rem .7rem;border-bottom:1px solid var(--borda);text-align:left}td.num,th.num{text-align:right}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:1rem 0}
+.tile,.cartao,.placar{background:var(--cartao);border:1px solid var(--borda);border-radius:12px;padding:1rem}
+.tile h3{margin:.1rem 0;color:var(--mut);font-size:.9rem}.tile .valor{font-size:1.8rem;font-weight:700;color:var(--verde)}
+.tile.invalido{opacity:.55}.placar{font-size:1.1rem;margin-top:1rem}.mut{color:var(--mut)}
+.alerta{padding:.7rem 1rem;border-radius:8px;margin:.7rem 0;background:#e8f3ee}.alerta.danger{background:#fbe9e7;color:var(--vermelho)}
+.formulario{display:grid;gap:.8rem;max-width:420px}.formulario label,.cartao-login label{display:grid;gap:.3rem}
+input,select{padding:.55rem;border:1px solid var(--borda);border-radius:8px;background:#fff}
+button{background:var(--verde);color:#fff;border:0;border-radius:8px;padding:.6rem 1rem;cursor:pointer}
+button.link{background:none;padding:0;color:#dfeee7}form.inline{display:inline}
+body.login{display:grid;place-items:center;min-height:100vh}
+.cartao-login{background:var(--cartao);padding:2rem;border-radius:16px;width:min(380px,92vw);display:grid;gap:1rem}
+.cartao-login form{display:grid;gap:.8rem}
