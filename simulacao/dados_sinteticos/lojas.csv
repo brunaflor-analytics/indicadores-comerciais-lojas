@@ -1,0 +1,9 @@
+codigo,nome,regiao,ativo,oferece_servicos
+1001,Loja Fictícia Alfa,NORTE,1,1
+1002,Loja Fictícia Beta,NORTE,1,1
+1003,Loja Fictícia Gama,NORTE,1,0
+1004,Loja Fictícia Delta,NORTE,1,1
+2001,Loja Fictícia Ômega,SUL,1,1
+2002,Loja Fictícia Sigma,SUL,1,1
+2003,Loja Fictícia Teta,SUL,1,0
+2004,Loja Fictícia Zeta,SUL,1,1
